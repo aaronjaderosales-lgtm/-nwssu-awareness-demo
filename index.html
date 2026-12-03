@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Portal — Phishing Awareness Demo</title>
+<style>
+  :root { font-family: Arial, Helvetica, sans-serif; color: #172033; background: #eef2f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .shell { width: min(100%, 440px); }
+  .notice { background: #fff4d6; color: #694b00; border: 1px solid #f0d78b; padding: 11px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; }
+  .card { background: white; border-radius: 18px; padding: 30px; box-shadow: 0 14px 40px #1c2b4617; }
+  .crest { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; background: #e8efff; color: #244a9b; font-size: 27px; margin-bottom: 18px; }
+  h1 { font-size: 24px; margin: 0 0 7px; }
+  .sub { color: #647086; font-size: 14px; margin: 0 0 25px; line-height: 1.5; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 15px 0 7px; }
+  input { width: 100%; padding: 13px 14px; border: 1px solid #cbd3df; border-radius: 9px; font-size: 15px; }
+  input:focus { outline: 3px solid #dce7ff; border-color: #5278c8; }
+  button { width: 100%; border: 0; border-radius: 9px; background: #244a9b; color: white; padding: 14px; font-weight: 700; font-size: 15px; margin-top: 22px; cursor: pointer; }
+  button:hover { background: #1c3d83; }
+  .small { color: #788397; font-size: 12px; text-align: center; margin-top: 18px; }
+  .result { display: none; }
+  .result h2 { color: #176b43; font-size: 22px; margin-top: 0; }
+  .result li { margin: 10px 0; line-height: 1.45; }
+  .tag { display: inline-block; background: #e7f5ec; color: #176b43; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 15px; }
+  .again { background: #34445f; }
+  footer { text-align: center; color: #778195; font-size: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="notice"><strong>CLASSROOM SIMULATION</strong> — fictional portal; do not enter real school details or passwords.</div>
+  <section class="card" id="loginCard">
+    <div class="crest" aria-hidden="true">🎓</div>
+    <h1>Nwssu School Portal</h1>
+    <p class="sub">A fictional student access portal for this cybersecurity awareness activity.</p>
+    <form id="demoForm">
+      <label for="student">Student ID (optional demo text)</label>
+      <input id="student" name="student" autocomplete="off" placeholder="e.g. DEMO-123" />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="off" placeholder="Do not enter a real password" />
+      <button type="submit">Sign in (simulation)</button>
+    </form>
+    <p class="small">Demo only · Nothing you type is saved or sent anywhere.</p>
+  </section>
+  <section class="card result" id="result" aria-live="polite">
+    <span class="tag">PHISHING AWARENESS LESSON</span>
+    <h2>This was a simulation!</h2>
+    <p>This page demonstrated how a convincing-looking sign-in screen can be used to trick people. No information was collected, stored, or transmitted.</p>
+    <strong>Pause and check before signing in:</strong>
+    <ul>
+      <li>Check the full website address carefully. A familiar-looking name does not prove a site is genuine.</li>
+      <li>Be cautious of unexpected messages, urgent warnings, or threats that pressure you to act quickly.</li>
+      <li>Open your school's portal using a saved bookmark or its official website, not a link in a suspicious message.</li>
+      <li>Never share your password or one-time verification code.</li>
+      <li>If unsure, ask a teacher or the school's IT staff through a known contact method.</li>
+    </ul>
+    <button class="again" id="restart" type="button">Restart demonstration</button>
+  </section>
+  <footer>Nwssu name used in a classroom simulation · Not an official school website</footer>
+</main>
+<script>
+  const form = document.getElementById('demoForm');
+  const loginCard = document.getElementById('loginCard');
+  const result = document.getElementById('result');
+  form.addEventListener('submit', (event) => {
+    event.preventEvent();
+  });
+  document.getElementById('restart').addEventListener('click', () => {
+    result.style.display = 'none';
+    loginCard.style.display = 'block';
+  });
+</script>
+</body>
+</html>
